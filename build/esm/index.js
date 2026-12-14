@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { controllerToolsInternal, resolveNamedModule } from './controllerTools.js';
 import * as utils from './utils.js';
@@ -13,6 +14,16 @@ export * as Credentials from './credentials.js';
  */
 export function getAbsoluteDefaultDataDir() {
     return join(utils.controllerDir, controllerToolsInternal.getDefaultDataDir());
+}
+/**
+ * Reads the configuration file of JS-Controller (`iobroker.json`). On linux, this is usually `/opt/iobroker/iobroker-data/iobroker.json`.
+ */
+export function getConfig() {
+    // JS-Controller knows where its config lives (data directory, IOBROKER_DATA_DIR or `conf/` in dev installations)
+    const configFile = typeof controllerToolsInternal.getConfigFileName === 'function'
+        ? controllerToolsInternal.getConfigFileName()
+        : join(utils.controllerDir, 'conf/iobroker.json');
+    return JSON.parse(readFileSync(configFile, 'utf8'));
 }
 /**
  * Returns the absolute path of the data directory for the current adapter instance.

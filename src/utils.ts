@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { scanForPackage, tryResolvePackage } from './helpers.js';
-import type { IoBJson } from '@iobroker/types/build/config';
 
 const require = createRequire(import.meta.url || `file://${__filename}`);
 
@@ -103,11 +101,6 @@ function resolveAdapterConstructor(): AdapterConstructor {
     }
 
     throw new Error('Cannot resolve adapter class');
-}
-
-/** Reads the configuration file of JS-Controller */
-export function getConfig(): IoBJson {
-    return JSON.parse(readFileSync(join(controllerDir, 'conf/iobroker.json'), 'utf8'));
 }
 
 /**

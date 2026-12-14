@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { scanForPackage, tryResolvePackage } from './helpers.js';
@@ -96,10 +95,6 @@ function resolveAdapterConstructor() {
         // did not work, continue
     }
     throw new Error('Cannot resolve adapter class');
-}
-/** Reads the configuration file of JS-Controller */
-export function getConfig() {
-    return JSON.parse(readFileSync(join(controllerDir, 'conf/iobroker.json'), 'utf8'));
 }
 /**
  * Creates a new adapter instance.
