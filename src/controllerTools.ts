@@ -13,8 +13,8 @@ const require = createRequire(import.meta.url || `file://${__filename}`);
  *
  * The `tools` namespace is defined in `@iobroker/js-controller-common-db` (and re-exported by
  * `@iobroker/js-controller-common`). We reference common-db directly on purpose: the re-export in
- * `@iobroker/js-controller-common` goes through a subpath that does not resolve under this package's
- * `moduleResolution: "node"`.
+ * `@iobroker/js-controller-common` goes through a subpath that does not resolve under
+ * `moduleResolution: "node"` (node10), which adapters consuming these declarations may still use.
  *
  * This is a **type-only** reference - it is erased at compile time and does NOT add a runtime dependency
  * on js-controller (which is still resolved dynamically in `resolveControllerTools()` below).
