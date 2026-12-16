@@ -1,8 +1,5 @@
-import type { IoBJson } from '@iobroker/types/build/config';
 /** The root directory of JS-Controller */
 export declare const controllerDir: string;
-/** Reads the configuration file of JS-Controller */
-export declare function getConfig(): IoBJson;
 /**
  * This type is used to include and exclude the states and objects cache from the adapter's type definition depending on the creation options
  */

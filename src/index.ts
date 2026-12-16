@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { controllerToolsInternal, resolveNamedModule } from './controllerTools.js';
 import { type ExitCodes } from './exitCodes.js';
 import * as utils from './utils.js';
 import '@iobroker/types';
+import type { IoBJson } from '@iobroker/types/build/config';
 
 // Export utility methods to be used in adapters
 export { commonTools } from './controllerTools.js';
@@ -16,6 +18,18 @@ export * as Credentials from './credentials.js';
  */
 export function getAbsoluteDefaultDataDir(): string {
     return join(utils.controllerDir, controllerToolsInternal.getDefaultDataDir());
+}
+
+/**
+ * Reads the configuration file of JS-Controller (`iobroker.json`). On linux, this is usually `/opt/iobroker/iobroker-data/iobroker.json`.
+ */
+export function getConfig(): IoBJson {
+    // JS-Controller knows where its config lives (data directory, IOBROKER_DATA_DIR or `conf/` in dev installations)
+    const configFile =
+        typeof controllerToolsInternal.getConfigFileName === 'function'
+            ? controllerToolsInternal.getConfigFileName()
+            : join(utils.controllerDir, 'conf/iobroker.json');
+    return JSON.parse(readFileSync(configFile, 'utf8'));
 }
 
 /**

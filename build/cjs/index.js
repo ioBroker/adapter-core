@@ -36,9 +36,11 @@ __export(index_exports, {
   TokenRefresher: () => TokenRefresher,
   commonTools: () => import_controllerTools2.commonTools,
   getAbsoluteDefaultDataDir: () => getAbsoluteDefaultDataDir,
-  getAbsoluteInstanceDataDir: () => getAbsoluteInstanceDataDir
+  getAbsoluteInstanceDataDir: () => getAbsoluteInstanceDataDir,
+  getConfig: () => getConfig
 });
 module.exports = __toCommonJS(index_exports);
+var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 var import_controllerTools = require("./controllerTools.js");
 var utils = __toESM(require("./utils.js"));
@@ -52,6 +54,11 @@ function getAbsoluteDefaultDataDir() {
   return (0, import_node_path.join)(utils.controllerDir, import_controllerTools.controllerToolsInternal.getDefaultDataDir());
 }
 __name(getAbsoluteDefaultDataDir, "getAbsoluteDefaultDataDir");
+function getConfig() {
+  const configFile = typeof import_controllerTools.controllerToolsInternal.getConfigFileName === "function" ? import_controllerTools.controllerToolsInternal.getConfigFileName() : (0, import_node_path.join)(utils.controllerDir, "conf/iobroker.json");
+  return JSON.parse((0, import_node_fs.readFileSync)(configFile, "utf8"));
+}
+__name(getConfig, "getConfig");
 function getAbsoluteInstanceDataDir(adapterObjectOrNamespace) {
   return (0, import_node_path.join)(getAbsoluteDefaultDataDir(), typeof adapterObjectOrNamespace === "string" ? adapterObjectOrNamespace : adapterObjectOrNamespace.namespace);
 }
@@ -69,6 +76,7 @@ const EXIT_CODES = Object.freeze({
   commonTools,
   getAbsoluteDefaultDataDir,
   getAbsoluteInstanceDataDir,
+  getConfig,
   ...require("./utils.js")
 });
 //# sourceMappingURL=index.js.map

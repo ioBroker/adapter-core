@@ -21,12 +21,10 @@ var utils_exports = {};
 __export(utils_exports, {
   Adapter: () => Adapter,
   adapter: () => adapter,
-  controllerDir: () => controllerDir,
-  getConfig: () => getConfig
+  controllerDir: () => controllerDir
 });
 module.exports = __toCommonJS(utils_exports);
 var __import_meta_url = typeof document === "undefined" ? new (require("url".replace("", ""))).URL("file:" + __filename).href : document.currentScript && document.currentScript.src || new URL("main.js", document.baseURI).href;
-var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 var import_node_module = require("node:module");
 var import_helpers = require("./helpers.js");
@@ -97,17 +95,12 @@ function resolveAdapterConstructor() {
   throw new Error("Cannot resolve adapter class");
 }
 __name(resolveAdapterConstructor, "resolveAdapterConstructor");
-function getConfig() {
-  return JSON.parse((0, import_node_fs.readFileSync)((0, import_node_path.join)(controllerDir, "conf/iobroker.json"), "utf8"));
-}
-__name(getConfig, "getConfig");
 const adapter = resolveAdapterConstructor();
 const Adapter = adapter;
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   Adapter,
   adapter,
-  controllerDir,
-  getConfig
+  controllerDir
 });
 //# sourceMappingURL=utils.js.map
