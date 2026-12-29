@@ -423,7 +423,7 @@ If you find errors in the definitions, e.g., function calls that should be allow
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 3.6.0 (2026-12-29)
 - (@GermanBluefox) Added `Forecast`: a common format for forecasts (e.g. PV power or energy prices) with functions to write, read and calculate
 
 ### 3.5.0 (2026-12-16)
