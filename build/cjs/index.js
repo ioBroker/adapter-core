@@ -32,6 +32,7 @@ var index_exports = {};
 __export(index_exports, {
   Credentials: () => Credentials,
   EXIT_CODES: () => EXIT_CODES,
+  Forecast: () => Forecast,
   I18n: () => I18n,
   TokenRefresher: () => TokenRefresher,
   commonTools: () => import_controllerTools2.commonTools,
@@ -50,6 +51,7 @@ __reExport(index_exports, require("./utils.js"), module.exports);
 var I18n = __toESM(require("./i18n.js"));
 var TokenRefresher = __toESM(require("./TokenRefresher.js"));
 var Credentials = __toESM(require("./credentials.js"));
+var Forecast = __toESM(require("./forecast.js"));
 function getAbsoluteDefaultDataDir() {
   return (0, import_node_path.join)(utils.controllerDir, import_controllerTools.controllerToolsInternal.getDefaultDataDir());
 }
@@ -71,6 +73,7 @@ const EXIT_CODES = Object.freeze({
 0 && (module.exports = {
   Credentials,
   EXIT_CODES,
+  Forecast,
   I18n,
   TokenRefresher,
   commonTools,

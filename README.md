@@ -309,6 +309,104 @@ Further helpers:
 - `Credentials.getCredentialForm(values)` - detects if a credential has the `login` or the `key` form
 - `Credentials.CREDENTIALS_PREFIX`, `Credentials.CREDENTIAL_FORMS` - constants of the storage format
 
+## Forecasts
+
+_requires adapter-core >= 3.6.0, works with every js-controller_
+
+A common format for values of the future, e.g. the expected PV power or the energy prices of tomorrow. So a script or a
+chart does not have to know the format of every adapter.
+
+A forecast is a normal state of the adapter with the role `json.forecast`. It is not the state with the current measured
+value: that one is never touched by a new forecast. Rights, backup and subscriptions are the ones of every state, and a
+forecast can be read while its adapter does not run.
+
+```json5
+{
+    "version": 1,
+    "issuedAt": 1798531200000, // when the source made this forecast
+    "expiresAt": 1798552800000, // do not use it after this time
+    "unit": "W",
+    "points": [
+        { "start": 1798534800000, "end": 1798538400000, "value": 1100 },
+        { "start": 1798538400000, "end": 1798542000000, "value": 1800 }
+    ]
+}
+```
+
+- All times are UTC in milliseconds. A value applies from `start` (inclusive) to `end` (exclusive). Check whether the time
+  stamps of your source are the start or the end of the interval.
+- The value of a power, a price or a temperature is the mean of the interval. The value of an energy (Wh, kWh) is the
+  amount of the interval. Offer power and energy as two forecasts.
+- Leave unknown intervals out. Never fill a gap with 0.
+- The intervals are sorted and do not overlap. Up to 1500 are allowed.
+
+### Write a forecast
+
+```Typescript
+import { Forecast } from '@iobroker/adapter-core';
+
+const result = await Forecast.setForecast(
+    this,
+    'plants.roof.forecast.power',
+    { issuedAt, expiresAt, unit: 'W', points },
+    { name: 'Expected power' },
+);
+```
+
+The state is created if it does not exist. Every forecast replaces the previous one completely. The result is
+
+- `stored`,
+- `unchanged`: exactly this forecast is already stored,
+- `outdated`: a newer one is stored, this one was dropped.
+
+An invalid forecast (`code: 'invalid'`) or another one with the same `issuedAt` (`code: 'conflict'`) throws an error, and
+the stored forecast is kept. So `issuedAt` must be the time at which the source made the forecast, or at which you read it,
+and must not stay the same if the values change, e.g. because the user changed the size of the plant.
+
+### Read a forecast
+
+```Typescript
+try {
+    const forecast = await Forecast.getForecast(this, 'pvforecast.0.plants.roof.forecast.power', { start, end });
+    // status: 'ok', 'incomplete' (there is a gap) or 'empty'
+    if (forecast.status === 'ok' && !forecast.expired) {
+        // forecast.points are all intervals that overlap with the window, unchanged
+    }
+} catch (error) {
+    // error.code: 'notFound', 'noForecast', 'unsupportedVersion', 'noPermission' or 'invalid'
+    this.log.warn(`Cannot read the forecast: ${error.message}`);
+}
+```
+
+The window is optional: by default, it starts now and ends with the forecast. With `user` the forecast is read with the
+rights of this user.
+
+### Calculate
+
+```Typescript
+// Energy in a window, e.g. { value: 2500, unit: 'Wh' }. Needs a forecast in W, kW, MW, Wh, kWh or MWh
+const energy = Forecast.getForecastEnergy(forecast, { start, end });
+
+// The two continuous hours with the most power - or with the lowest price: find: 'min'
+const best = Forecast.findForecastWindow(forecast, { duration: 2 * 3_600_000, find: 'max' });
+if (best) {
+    this.log.info(`Start at ${new Date(best.start).toLocaleTimeString()}`);
+}
+```
+
+Both return `null` if the forecast is expired or the window is not completely covered.
+
+### In the browser
+
+The functions without an adapter (`parseForecast`, `selectForecast`, `getForecastEnergy`, `findForecastWindow`) do not
+need Node.js:
+
+```Typescript
+import { parseForecast, selectForecast } from '@iobroker/adapter-core/forecast';
+
+const forecast = selectForecast(parseForecast(state.val), { start, end });
+```
+
 ## Tips while working on module adapter-core
 
 -   `npm run build` creates a clean rebuild of the module. This is done automatically before every build;
@@ -325,6 +423,9 @@ If you find errors in the definitions, e.g., function calls that should be allow
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Added `Forecast`: a common format for forecasts (e.g. PV power or energy prices) with functions to write, read and calculate
+
 ### 3.5.0 (2026-12-16)
 - (@krobipd) I18n: `getTranslatedObject` fills every `%s` in order (it put only the last argument into the first `%s`), keeps the text without arguments (it returned `{}`) and fills an unknown key; a value with `$&` or `$1` is inserted as it is in `translate` and `getTranslatedObject`
 - (@krobipd) I18n: `init` returns a translator that keeps only its own adapter's words, so adapters sharing one process (compact mode) never use each other's translations; the module-level functions add the words of every `init` instead of replacing them and warn when two adapters translate a key differently

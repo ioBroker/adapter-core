@@ -33,6 +33,16 @@
         "default": "./build/cjs/credentials.js"
       }
     },
+    "./forecast": {
+      "import": {
+        "types": "./build/esm/forecast.d.ts",
+        "default": "./build/esm/forecast.js"
+      },
+      "require": {
+        "types": "./build/cjs/forecast.d.ts",
+        "default": "./build/cjs/forecast.js"
+      }
+    },
     "./tools": {
       "import": {
         "types": "./build/esm/tools.d.ts",
@@ -84,7 +94,8 @@
     "test:declarations": "tsc -p test/types/tsconfig.json",
     "test:ts": "node test/run-ts-tests.js",
     "test:i18n": "mocha test/testI18n.js",
-    "test": "npm run test:declarations && npm run test:i18n",
+    "test:forecast": "mocha test/testForecast.js",
+    "test": "npm run test:declarations && npm run test:i18n && npm run test:forecast",
     "prepublishOnly": "npm run lint && npm run build",
     "release": "release-script -y --noPush"
   },
