@@ -423,7 +423,7 @@ If you find errors in the definitions, e.g., function calls that should be allow
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.0.0 (2026-12-31)
 - (@GermanBluefox) **BREAKING:** requires Node.js 22 or newer
 - (@GermanBluefox) The tests run with Node.js 22, 24 and 26
 
