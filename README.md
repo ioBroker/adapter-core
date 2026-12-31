@@ -415,7 +415,7 @@ const forecast = selectForecast(parseForecast(state.val), { start, end });
 
 ## Errors in the definitions?
 
-If you find errors in the definitions, e.g., function calls that should be allowed but aren't, please open an issue here or over at https://github.com/DefinitelyTyped/DefinitelyTyped and make sure to mention @AlCalzone.
+The ioBroker type definitions are published as `@iobroker/types` and maintained in the js-controller repository. If you find errors in them, e.g., function calls that should be allowed but aren't, please open an issue at https://github.com/ioBroker/ioBroker.js-controller/issues. For errors in the types of adapter-core itself (e.g., `I18n`, `TokenRefresher`, `Credentials`, `Forecast`), please open an issue here.
 
 ## Changelog
 
@@ -423,6 +423,9 @@ If you find errors in the definitions, e.g., function calls that should be allow
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (GermanBluefox) Corrected the README: errors in the ioBroker type definitions are reported in the js-controller repository (#715)
+
 ### 4.0.0 (2026-12-31)
 - (@GermanBluefox) **BREAKING:** requires Node.js 22 or newer
 - (@GermanBluefox) The tests run with Node.js 22, 24 and 26
