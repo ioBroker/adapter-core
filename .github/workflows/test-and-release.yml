@@ -53,8 +53,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x, 24.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [22.x, 24.x, 26.x]
+        # No macOS: GitHub often has no free runner, the jobs are cancelled and block pull requests and releases
+        os: [ubuntu-latest, windows-latest]
 
     steps:
       - name: Checkout code

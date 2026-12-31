@@ -4,9 +4,6 @@
  * `tsc` emits the `.d.ts` files only once (into `build/esm`), but the `require`
  * side of every entry in `exports` points at `build/cjs/*.d.ts`, so the same
  * declarations have to exist there as well.
- *
- * This replaces `cpy-cli`, whose bundled argument parser throws on Node 18
- * while this package supports Node 18 (see `engines`).
  */
 const { copyFileSync, mkdirSync, readdirSync } = require('node:fs');
 const { dirname, join, relative } = require('node:path');

@@ -169,7 +169,7 @@ adapter.terminate('reason', utils.EXIT_CODES.ADAPTER_REQUESTED_TERMINATION);
 
 ### Peer Dependencies
 - `@iobroker/types`: For TypeScript definitions
-- Compatible with Node.js >=16
+- Compatible with Node.js >=22
 
 ### js-controller Versions
 Support multiple js-controller versions:
