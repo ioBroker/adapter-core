@@ -423,9 +423,6 @@ The ioBroker type definitions are published as `@iobroker/types` and maintained 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-* (GermanBluefox) Corrected the README: errors in the ioBroker type definitions are reported in the js-controller repository (#715)
-
 ### 4.0.0 (2026-12-31)
 - (@GermanBluefox) **BREAKING:** requires Node.js 22 or newer
 - (@GermanBluefox) The tests run with Node.js 22, 24 and 26
